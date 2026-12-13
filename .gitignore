@@ -1,0 +1,6 @@
+# tu base de datos, copias y exportaciones
+datos/
+*.db
+*.json
+__pycache__/
+*.pyc

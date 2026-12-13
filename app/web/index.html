@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORREOS // mapa de cuentas</title>
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="cabecera">
+  <div class="marca">CORREOS<span class="rojo">//</span>MAPA <small class="etq">local · sin conexión</small></div>
+  <nav class="acciones-cab">
+    <button type="button" id="btn-datos" class="btn">Datos y copias</button>
+    <button type="button" id="btn-apagar" class="btn btn-tenue">Cerrar app</button>
+  </nav>
+</header>
+
+<section class="buscador" aria-label="Búsqueda">
+  <label for="q" class="etq">Buscar en correos, servicios, usuarios, categorías y notas</label>
+  <input id="q" type="search" autocomplete="off" spellcheck="false"
+         placeholder="Ej.: «usuario Valorant», «Instagram zorro», «Steam»">
+  <div class="filtros">
+    <label>Categoría <select id="f-categoria"><option value="">Todas</option></select></label>
+    <label>Correo <select id="f-correo"><option value="">Todos</option></select></label>
+    <label class="check"><input type="checkbox" id="f-archivados"> Ver archivados</label>
+    <span class="hueco"></span>
+    <button type="button" id="btn-nuevo-correo" class="btn">+ Correo</button>
+    <button type="button" id="btn-nueva-cuenta" class="btn btn-primario">+ Cuenta</button>
+  </div>
+</section>
+
+<main class="rejilla">
+  <aside class="panel" aria-labelledby="t-correos">
+    <h2 id="t-correos" class="etq">Mis correos <span id="n-correos" class="cian"></span></h2>
+    <ul id="lista-correos" class="lista-correos"></ul>
+    <div id="vacio-correos" class="vacio" hidden>
+      <p>Aún no has añadido ningún correo.</p>
+      <p>Pulsa <b>+ Correo</b> para empezar (por ejemplo, alias «Correo 1»).</p>
+    </div>
+  </aside>
+
+  <section class="panel" aria-live="polite">
+    <div id="cabecera-correo" class="ficha-correo" hidden></div>
+    <h2 id="t-resultados" class="etq">Cuentas</h2>
+    <div id="error-carga" class="error" hidden></div>
+    <ul id="lista-correos-encontrados" class="lista-mini" hidden></ul>
+    <ul id="lista-cuentas" class="lista-cuentas"></ul>
+    <div id="vacio-cuentas" class="vacio" hidden></div>
+  </section>
+</main>
+
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<!-- Formulario de correo -->
+<dialog id="dlg-correo" aria-labelledby="t-dlg-correo">
+  <form id="form-correo" method="dialog" novalidate>
+    <h3 id="t-dlg-correo">Correo</h3>
+    <label>Alias * <input name="alias" maxlength="80" required placeholder="Correo 1"></label>
+    <label>Dirección * <input name="direccion" type="email" maxlength="254" required placeholder="nombre@dominio.com"></label>
+    <label>Proveedor <input name="proveedor" maxlength="80" placeholder="Gmail, Outlook, Proton…" list="dl-proveedores"></label>
+    <label>Notas <textarea name="notas" maxlength="2000" rows="3" placeholder="Ej.: cuenta principal, creada desde el PC antiguo"></textarea></label>
+    <label>Estado
+      <select name="estado"><option value="activo">Activo</option><option value="archivado">Archivado</option></select>
+    </label>
+    <p class="nota-seg">No apuntes contraseñas, códigos ni claves de recuperación.</p>
+    <p class="error" data-error hidden></p>
+    <div class="pie-dlg">
+      <button type="button" class="btn btn-tenue" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="dl-proveedores">
+  <option value="Gmail"><option value="Outlook"><option value="Hotmail"><option value="Yahoo">
+  <option value="iCloud"><option value="Proton Mail"><option value="Educativo">
+</datalist>
+
+<!-- Formulario de cuenta -->
+<dialog id="dlg-cuenta" aria-labelledby="t-dlg-cuenta">
+  <form id="form-cuenta" method="dialog" novalidate>
+    <h3 id="t-dlg-cuenta">Cuenta</h3>
+    <label>Servicio o plataforma * <input name="servicio" maxlength="80" required placeholder="Valorant, Instagram, Steam…" list="dl-servicios"></label>
+    <label>Usuario / identificador <input name="usuario" maxlength="160" placeholder="Nombre de usuario, Riot ID, @…"></label>
+    <label>Nombre visible <input name="nombre_visible" maxlength="120" placeholder="Nombre que se muestra en el perfil"></label>
+    <div class="dos-col">
+      <label>Categoría <input name="categoria" maxlength="60" list="dl-categorias" placeholder="Juegos, Redes sociales…"></label>
+      <label>Fecha (opcional) <input name="fecha" type="date"></label>
+    </div>
+    <fieldset>
+      <legend>Correos asociados * <small>(puedes marcar varios)</small></legend>
+      <div id="cuenta-correos" class="checks"></div>
+    </fieldset>
+    <label>Notas <textarea name="notas" maxlength="2000" rows="3" placeholder="Ej.: cuenta principal, clan"></textarea></label>
+    <p class="nota-seg">Esta app no guarda contraseñas: no las escribas en las notas.</p>
+    <p class="error" data-error hidden></p>
+    <div class="pie-dlg">
+      <button type="button" class="btn btn-peligro" id="btn-borrar-cuenta" hidden>Eliminar</button>
+      <span class="hueco"></span>
+      <button type="button" class="btn btn-tenue" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primario">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="dl-servicios">
+  <option value="Valorant"><option value="Riot Games"><option value="League of Legends"><option value="Steam">
+  <option value="Epic Games"><option value="Instagram"><option value="TikTok"><option value="X (Twitter)">
+  <option value="Discord"><option value="Twitch"><option value="YouTube"><option value="Spotify">
+  <option value="Amazon"><option value="PlayStation"><option value="Xbox"><option value="Battle.net">
+</datalist>
+<datalist id="dl-categorias"></datalist>
+
+<!-- Datos: copias, exportar, importar, borrar -->
+<dialog id="dlg-datos" aria-labelledby="t-dlg-datos">
+  <div class="cuerpo-dlg">
+    <h3 id="t-dlg-datos">Datos y copias</h3>
+    <p class="etq">Base de datos (solo en este ordenador)</p>
+    <code id="ruta-db" class="ruta"></code>
+    <p class="ayuda">Para una copia manual, cierra la app y copia ese archivo. O usa el botón:</p>
+    <button type="button" id="btn-copia" class="btn">Crear copia de seguridad ahora</button>
+
+    <hr>
+    <p class="etq">Exportar / importar</p>
+    <p class="aviso-pers">⚠ El archivo exportado contiene información personal (correos, usuarios y notas) sin cifrar.
+      Guárdalo en un sitio seguro y no lo compartas.</p>
+    <button type="button" id="btn-exportar" class="btn">Exportar a archivo .json</button>
+    <div class="importar">
+      <label>Archivo a importar <input type="file" id="archivo-importar" accept=".json,application/json"></label>
+      <label class="check"><input type="radio" name="modo-imp" value="anadir" checked> Añadir a lo que ya tengo (omite repetidos)</label>
+      <label class="check"><input type="radio" name="modo-imp" value="reemplazar"> Reemplazar todo lo actual</label>
+      <button type="button" id="btn-importar" class="btn">Importar</button>
+    </div>
+
+    <hr>
+    <p class="etq rojo">Zona peligrosa</p>
+    <p class="ayuda">Borra todos los correos y cuentas. No se puede deshacer (salvo que tengas una copia).
+      Escribe <b>BORRAR TODO</b> para confirmar.</p>
+    <div class="fila">
+      <input id="confirma-borrar" autocomplete="off" placeholder="BORRAR TODO">
+      <button type="button" id="btn-borrar-todo" class="btn btn-peligro" disabled>Borrar todos los datos</button>
+    </div>
+    <p class="error" data-error hidden></p>
+    <div class="pie-dlg"><button type="button" class="btn btn-tenue" data-cerrar>Cerrar</button></div>
+  </div>
+</dialog>
+
+<!-- Confirmación genérica -->
+<dialog id="dlg-confirmar">
+  <div class="cuerpo-dlg">
+    <h3 id="t-confirmar">¿Seguro?</h3>
+    <p id="txt-confirmar"></p>
+    <div class="pie-dlg">
+      <button type="button" class="btn btn-tenue" id="conf-no">Cancelar</button>
+      <button type="button" class="btn btn-primario" id="conf-si">Aceptar</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
