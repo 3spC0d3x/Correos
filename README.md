@@ -7,6 +7,7 @@
   <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20%2B%20SQLITE-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <img alt="offline" src="https://img.shields.io/badge/100%25-OFFLINE-55f6ff?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/Correos/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
   <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
 </p>
 
@@ -26,7 +27,7 @@ están asociados a cada una de tus direcciones de correo, y encontrarlos con una
   <sub><code>CAPTURA CON DATOS INVENTADOS (example.com)</code></sub>
 </p>
 
-## ▌ `02` · USO
+## ▌ `02` · CÓMO SE USA
 
 Requisito: **Python 3.9+** (sin dependencias externas: biblioteca estándar y SQLite).
 
@@ -92,6 +93,9 @@ datos\                 tu base de datos y copias (no se sube a git)
 ```powershell
 python pruebas\test_app.py     # base temporal con datos inventados; nunca toca datos\
 ```
+
+Las pruebas se ejecutan solas en **GitHub Actions** (Windows y Linux, Python 3.9 y 3.13) con cada cambio;
+la insignia **TESTS** de arriba muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
