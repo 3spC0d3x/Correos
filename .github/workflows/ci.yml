@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.9", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compilar todo el código
+        run: python -m compileall -q app pruebas
+      - name: Pruebas de extremo a extremo (datos falsos, base temporal)
+        run: python pruebas/test_app.py
+      - name: Base de demostración
+        shell: bash
+        run: CORREOS_DB="$RUNNER_TEMP/demo.db" python pruebas/datos_demo.py
