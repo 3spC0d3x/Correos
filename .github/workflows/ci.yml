@@ -18,6 +18,10 @@ jobs:
       matrix:
         os: [windows-latest, ubuntu-latest]
         python: ["3.9", "3.13"]
+        exclude:
+          # ubuntu-latest (26.04) ya no tiene Python 3.9; la 3.9 se prueba en Windows.
+          - os: ubuntu-latest
+            python: "3.9"
     env:
       PYTHONUTF8: "1"
     steps:
