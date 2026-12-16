@@ -8,6 +8,7 @@ Todos los cambios importantes de CORREOS//MAPA. Formato basado en [Keep a Change
 - Pruebas automáticas en GitHub Actions (Windows y Linux, Python 3.9 y 3.13) con insignia en el README.
 - README en inglés (la versión en español pasa a `README.es.md`).
 - Análisis de seguridad con CodeQL y avisos de Dependabot para las dependencias.
+- GIF de demostración en el README (`assets/demo.gif`, con datos de prueba).
 
 ## [1.0.0] - 2026-12-13
 

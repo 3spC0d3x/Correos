@@ -30,6 +30,11 @@ están asociados a cada una de tus direcciones de correo, y encontrarlos con una
   <sub><code>CAPTURA CON DATOS INVENTADOS (example.com)</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo animada" width="820"><br>
+  <sub><code>DEMO · DATOS INVENTADOS</code></sub>
+</p>
+
 ## ▌ `02` · CÓMO SE USA
 
 Requisito: **Python 3.9+** (sin dependencias externas: biblioteca estándar y SQLite).

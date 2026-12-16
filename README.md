@@ -30,6 +30,11 @@ Instagram, Steam…) are linked to each of your email addresses, and find them w
   <sub><code>SCREENSHOT WITH MADE-UP DATA (example.com)</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated demo" width="820"><br>
+  <sub><code>DEMO · MADE-UP DATA</code></sub>
+</p>
+
 > The interface is in Spanish.
 
 ## ▌ `02` · HOW TO USE IT
