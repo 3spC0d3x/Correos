@@ -1,46 +1,56 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//CORREOS — mapa local de correos y cuentas by 3spC0d3x" width="100%">
+  <img src="assets/banner.svg" alt="GHOST//CORREOS — local map of emails and accounts by 3spC0d3x" width="100%">
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
+  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="version" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20%2B%20SQLITE-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <img alt="offline" src="https://img.shields.io/badge/100%25-OFFLINE-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <a href="https://github.com/3spC0d3x/Correos/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/Correos/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
+  <img alt="license" src="https://img.shields.io/badge/LICENSE-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
 </p>
 
-<p align="center"><code>// QUÉ CUENTA VA CON QUÉ CORREO · UNA SOLA BÚSQUEDA · NADA SALE DE TU PC //</code></p>
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
+<p align="center"><code>// WHICH ACCOUNT GOES WITH WHICH EMAIL · ONE SEARCH · NOTHING LEAVES YOUR PC //</code></p>
 
 ---
 
-## ▌ `01` · QUÉ ES
+## ▌ `01` · WHAT IT IS
 
-**CORREOS//MAPA** es una app local para apuntar qué cuentas y servicios (Valorant, Instagram, Steam…)
-están asociados a cada una de tus direcciones de correo, y encontrarlos con una sola búsqueda.
+**CORREOS//MAPA** ("emails map") is a local app to note down which accounts and services (Valorant,
+Instagram, Steam…) are linked to each of your email addresses, and find them with a single search.
 
-> No guarda contraseñas, no se conecta a ningún servicio y no envía nada a Internet.
+> It stores no passwords, connects to no service and sends nothing to the Internet.
 
 <p align="center">
-  <img src="assets/app.png" alt="CORREOS//MAPA con datos de ejemplo" width="820"><br>
-  <sub><code>CAPTURA CON DATOS INVENTADOS (example.com)</code></sub>
+  <img src="assets/app.png" alt="CORREOS//MAPA with sample data" width="820"><br>
+  <sub><code>SCREENSHOT WITH MADE-UP DATA (example.com)</code></sub>
 </p>
 
-## ▌ `02` · CÓMO SE USA
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated demo" width="820"><br>
+  <sub><code>DEMO · MADE-UP DATA</code></sub>
+</p>
 
-Requisito: **Python 3.9+** (sin dependencias externas: biblioteca estándar y SQLite).
+> The interface is in Spanish.
 
-1. Descarga el zip desde [**Releases**](../../releases) (o clona el repo).
-2. Doble clic en **`ABRIR-CORREOS.cmd`**. Se abre la ventana del servidor local y tu navegador con la app.
-3. Para cerrarla: botón **Cerrar app** o cierra la ventana negra.
+## ▌ `02` · HOW TO USE IT
+
+Requirement: **Python 3.9+** (no external dependencies: standard library and SQLite).
+
+1. Download the zip from [**Releases**](../../releases) (or clone the repo).
+2. Double-click **`ABRIR-CORREOS.cmd`**. The local server window opens, and your browser with the app.
+3. To close it: the **Cerrar app** (close app) button, or close the black window.
 
 ```powershell
-python app\servidor.py                  # igual que el .cmd
-python app\servidor.py --sin-navegador  # no abre el navegador (copia la URL de la consola)
+python app\servidor.py                  # same as the .cmd
+python app\servidor.py --sin-navegador  # don't open the browser (copy the URL from the console)
 ```
 
-**¿Quieres probarla con datos de ejemplo?** (no toca tu base real)
+**Want to try it with sample data?** (it does not touch your real database)
 
 ```powershell
 $env:CORREOS_DB = "$env:TEMP\correos-demo.db"
@@ -48,58 +58,58 @@ python pruebas\datos_demo.py
 python app\servidor.py
 ```
 
-## ▌ `03` · QUÉ HACE
+## ▌ `03` · WHAT IT DOES
 
 | | |
 |---|---|
-| `CORREOS` | Crear, editar, archivar y restaurar (alias, dirección, proveedor, notas). |
-| `CUENTAS` | Servicio, usuario, nombre visible, categoría, fecha y notas. Una cuenta puede ir con **varios correos**. |
-| `BÚSQUEDA` | Una sola caja para todo. Ignora mayúsculas y tildes, acepta palabras parciales, todas deben coincidir («zorro valorant») y tolera erratas leves (lo marca como aproximada). |
-| `FILTROS` | Por categoría y por correo; ver u ocultar archivados. |
-| `COPIAS` | Copia de seguridad con fecha, exportar/importar `.json` y «borrar todo» (escribiendo BORRAR TODO). |
+| `EMAILS` | Create, edit, archive and restore (alias, address, provider, notes). |
+| `ACCOUNTS` | Service, username, display name, category, date and notes. One account can be linked to **several emails**. |
+| `SEARCH` | One box for everything. Ignores case and accents, accepts partial words, all words must match ("fox valorant") and tolerates small typos (marked as approximate). |
+| `FILTERS` | By category and by email; show or hide archived items. |
+| `BACKUPS` | Dated backup, export/import `.json`, and "delete everything" (by typing BORRAR TODO). |
 
-**No hace (a propósito):** no guarda contraseñas, códigos, cookies, tokens ni claves de recuperación (no hay
-campos para ello y avisa si una nota parece contener uno). No lee nada del navegador ni del sistema.
+**What it does not do (on purpose):** it stores no passwords, codes, cookies, tokens or recovery keys (there
+are no fields for them, and it warns you if a note looks like it contains one). It reads nothing from your browser or system.
 
-## ▌ `04` · TUS DATOS
+## ▌ `04` · YOUR DATA
 
-Todo va a un único archivo SQLite **en tu equipo**: `datos\correos.db` junto a la app
-(o la ruta de la variable `CORREOS_DB`). La carpeta `datos\` está en `.gitignore`.
+Everything goes into a single SQLite file **on your computer**: `datos\correos.db` next to the app
+(or the path in the `CORREOS_DB` variable). The `datos\` folder is in `.gitignore`.
 
-- **Crear copia de seguridad ahora** (en *Datos y copias*) → `datos\copias\correos-FECHA.db`.
-- **Exportar a .json** → legible e importable. ⚠️ Lleva tu información sin cifrar: guárdalo en un sitio seguro.
-- **Restaurar** → cierra la app y sustituye `datos\correos.db` por la copia.
+- **Create a backup now** (under *Datos y copias*) → `datos\copias\correos-DATE.db`.
+- **Export to .json** → readable and importable. ⚠️ It holds your information unencrypted: keep it somewhere safe.
+- **Restore** → close the app and replace `datos\correos.db` with the backup.
 
-## ▌ `05` · SEGURIDAD
+## ▌ `05` · SECURITY
 
-- El servidor escucha solo en `127.0.0.1` (no es accesible desde la red).
-- Cada arranque genera un **token aleatorio**; sin él la API no responde.
-- Comprueba `Host`/`Origin` (protección contra *DNS rebinding*).
-- CSP estricta y todo se pinta como texto (sin `innerHTML`): un `<script>` en una nota se muestra, no se ejecuta.
-- La consola no registra búsquedas, correos ni notas.
+- The server only listens on `127.0.0.1` (not reachable from the network).
+- Each start generates a **random token**; without it the API does not answer.
+- It checks `Host`/`Origin` (protection against *DNS rebinding*).
+- Strict CSP, and everything is rendered as text (no `innerHTML`): a `<script>` in a note is shown, not run.
+- The console never logs searches, emails or notes.
 
-## ▌ `06` · ARCHIVOS Y PRUEBAS
+## ▌ `06` · FILES AND TESTS
 
 ```
-ABRIR-CORREOS.cmd      lanzador
-app\servidor.py        servidor local (http.server) y API
-app\datos.py           base de datos, validación, búsqueda, exportar/importar
-app\web\               interfaz (index.html, estilo.css, app.js)
-pruebas\test_app.py    pruebas automáticas con datos falsos y base temporal
-pruebas\datos_demo.py  rellena una base de demostración
-datos\                 tu base de datos y copias (no se sube a git)
+ABRIR-CORREOS.cmd      launcher
+app\servidor.py        local server (http.server) and API
+app\datos.py           database, validation, search, export/import
+app\web\               interface (index.html, estilo.css, app.js)
+pruebas\test_app.py    automated tests with fake data and a temporary database
+pruebas\datos_demo.py  fills a demo database
+datos\                 your database and backups (never pushed to git)
 ```
 
 ```powershell
-python pruebas\test_app.py     # base temporal con datos inventados; nunca toca datos\
+python pruebas\test_app.py     # temporary database with made-up data; never touches datos\
 ```
 
-Las pruebas se ejecutan solas en **GitHub Actions** (Windows y Linux, Python 3.9 y 3.13) con cada cambio;
-la insignia **TESTS** de arriba muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
+The tests run automatically on **GitHub Actions** (Windows and Linux, Python 3.9 and 3.13) on every change;
+the **TESTS** badge above shows the result. **CodeQL** scans the code for security issues. Version history in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 <p align="center">
-  <code>© 2026 3spC0d3x · GHOST//IDE · LICENCIA MIT</code><br>
-  <sub>Úsalo, cámbialo y compártelo libremente manteniendo el aviso de copyright. Ver <a href="LICENSE">LICENSE</a>.</sub>
+  <code>© 2026 3spC0d3x · GHOST//IDE · MIT LICENSE</code><br>
+  <sub>Use it, change it and share it freely, keeping the copyright notice. See <a href="LICENSE">LICENSE</a>.</sub>
 </p>
