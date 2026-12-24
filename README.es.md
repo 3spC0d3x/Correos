@@ -1,15 +1,18 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//CORREOS — mapa local de correos y cuentas by 3spC0d3x" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.es.svg">
+    <img src="assets/banner.es.svg" alt="CORREOS — mapa local de correos y cuentas, by 3spC0d3x" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20%2B%20SQLITE-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <img alt="offline" src="https://img.shields.io/badge/100%25-OFFLINE-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/Correos/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/Correos/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-ffffff?style=for-the-badge&labelColor=000000">
+  <img alt="versión" src="https://img.shields.io/badge/VERSION-1.0.0-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="python" src="https://img.shields.io/badge/PYTHON-STDLIB%20%2B%20SQLITE-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="offline" src="https://img.shields.io/badge/100%25-OFFLINE-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/Correos/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/Correos/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/Correos/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-2b2b2b?style=for-the-badge&labelColor=000000">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
@@ -18,7 +21,7 @@
 
 ---
 
-## ▌ `01` · QUÉ ES
+## `01 /` Qué es
 
 **CORREOS//MAPA** es una app local para apuntar qué cuentas y servicios (Valorant, Instagram, Steam…)
 están asociados a cada una de tus direcciones de correo, y encontrarlos con una sola búsqueda.
@@ -35,7 +38,7 @@ están asociados a cada una de tus direcciones de correo, y encontrarlos con una
   <sub><code>DEMO · DATOS INVENTADOS</code></sub>
 </p>
 
-## ▌ `02` · CÓMO SE USA
+## `02 /` Cómo se usa
 
 Requisito: **Python 3.9+** (sin dependencias externas: biblioteca estándar y SQLite).
 
@@ -56,7 +59,7 @@ python pruebas\datos_demo.py
 python app\servidor.py
 ```
 
-## ▌ `03` · QUÉ HACE
+## `03 /` Qué hace
 
 | | |
 |---|---|
@@ -69,7 +72,7 @@ python app\servidor.py
 **No hace (a propósito):** no guarda contraseñas, códigos, cookies, tokens ni claves de recuperación (no hay
 campos para ello y avisa si una nota parece contener uno). No lee nada del navegador ni del sistema.
 
-## ▌ `04` · TUS DATOS
+## `04 /` Tus datos
 
 Todo va a un único archivo SQLite **en tu equipo**: `datos\correos.db` junto a la app
 (o la ruta de la variable `CORREOS_DB`). La carpeta `datos\` está en `.gitignore`.
@@ -78,7 +81,7 @@ Todo va a un único archivo SQLite **en tu equipo**: `datos\correos.db` junto a 
 - **Exportar a .json** → legible e importable. ⚠️ Lleva tu información sin cifrar: guárdalo en un sitio seguro.
 - **Restaurar** → cierra la app y sustituye `datos\correos.db` por la copia.
 
-## ▌ `05` · SEGURIDAD
+## `05 /` Seguridad
 
 - El servidor escucha solo en `127.0.0.1` (no es accesible desde la red).
 - Cada arranque genera un **token aleatorio**; sin él la API no responde.
@@ -86,7 +89,7 @@ Todo va a un único archivo SQLite **en tu equipo**: `datos\correos.db` junto a 
 - CSP estricta y todo se pinta como texto (sin `innerHTML`): un `<script>` en una nota se muestra, no se ejecuta.
 - La consola no registra búsquedas, correos ni notas.
 
-## ▌ `06` · ARCHIVOS Y PRUEBAS
+## `06 /` Archivos y pruebas
 
 ```
 ABRIR-CORREOS.cmd      lanzador
@@ -108,6 +111,6 @@ la insignia **TESTS** de arriba muestra el resultado. Historial de versiones en 
 ---
 
 <p align="center">
-  <code>© 2026 3spC0d3x · GHOST//IDE · LICENCIA MIT</code><br>
+  <code>© 2026 3spC0d3x · LICENCIA MIT</code><br>
   <sub>Úsalo, cámbialo y compártelo libremente manteniendo el aviso de copyright. Ver <a href="LICENSE">LICENSE</a>.</sub>
 </p>
